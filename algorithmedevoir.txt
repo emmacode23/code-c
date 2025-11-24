@@ -1,0 +1,62 @@
+FONCTION add_sum(liste, N):
+    SI N ≤ 0 OU liste vide:
+        RETOURNER 0
+    
+    current ← tête de liste
+    compteur ← 0
+    somme_courante ← 0
+    nb_sommes ← 0
+    
+    TANT QUE current ≠ NUL:
+        // Étape 1 : Ajouter l'élément courant à la somme
+        somme_courante ← somme_courante + données(current)
+        compteur ← compteur + 1
+        
+        // Étape 2 : Vérifier si on doit ajouter la somme
+        SI compteur = N OU current.suivant = NUL:
+            // Créer nouveau nœud avec la somme
+            new_node ← créer_nœud(somme_courante)
+            
+            // Insérer après l'élément courant
+            new_node.suivant ← current.suivant
+            current.suivant ← new_node
+            
+            // Mettre à jour les compteurs
+            nb_sommes ← nb_sommes + 1
+            somme_courante ← 0
+            compteur ← 0
+            
+            // Avancer après le nouveau nœud
+            current ← new_node.suivant
+        SINON:
+            // Continuer à parcourir normalement
+            current ← current.suivant
+    
+    RETOURNER nb_sommes
+
+
+    FONCTION delete_sum(liste):
+    SI liste vide OU liste a moins de 3 éléments:
+        RETOURNER
+    
+    précédent ← NUL
+    courant ← tête de liste
+    suivant ← courant.suivant
+    
+    TANT QUE suivant ≠ NUL:
+        // Vérifier si on peut faire la comparaison (précédent existe)
+        SI précédent ≠ NUL:
+            // Condition de suppression
+            SI données(courant) = données(précédent) + données(suivant):
+                // Supprimer l'élément courant
+                précédent.suivant ← suivant
+                courant ← suivant
+                SI suivant ≠ NUL:
+                    suivant ← suivant.suivant
+                CONTINUER  // On reste pour vérifier le nouveau courant
+        
+        // Avancer normalement
+        précédent ← courant
+        courant ← suivant
+        SI suivant ≠ NUL:
+            suivant ← suivant.suivant
